@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "SchoolSettings": {
+      "title": "SchoolSettings",
+      "description": "Identitas sekolah, kepala sekolah, tahun ajaran aktif, semester, dan KKM standar.",
+      "type": "object",
+      "properties": {
+        "schoolName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "npsn": { "type": "string", "maxLength": 20, "pattern": "^[0-9]{0,20}$" },
+        "address": { "type": "string", "maxLength": 240 },
+        "city": { "type": "string", "maxLength": 80 },
+        "headmasterName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "headmasterNip": { "type": "string", "maxLength": 30 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[0-9]{4}/[0-9]{4}$" },
+        "semester": { "type": "string", "enum": ["1", "2"] },
+        "defaultKkm": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["schoolName", "npsn", "address", "city", "headmasterName", "headmasterNip", "academicYear", "semester", "defaultKkm", "updatedAt", "updatedBy"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Daftar pengguna dengan hak akses administrator penuh.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["email", "name", "createdAt", "createdBy"]
+    },
+    "TeacherInvite": {
+      "title": "TeacherInvite",
+      "description": "Undangan akses guru atau admin berbasis email Google terverifikasi.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["admin", "guru"] },
+        "nip": { "type": "string", "maxLength": 30 },
+        "subjectNote": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["email", "name", "role", "nip", "subjectNote", "createdAt", "createdBy"]
+    },
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Profil aktif guru atau wali kelas yang sudah mengaktifkan akses.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "role": { "type": "string", "enum": ["admin", "guru"] },
+        "nip": { "type": "string", "maxLength": 30 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "nip", "createdAt", "updatedAt"]
+    },
+    "ClassRoom": {
+      "title": "ClassRoom",
+      "description": "Data rombongan belajar / kelas beserta wali kelas.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "level": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "homeroomTeacherName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "homeroomTeacherNip": { "type": "string", "maxLength": 30 },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[0-9]{4}/[0-9]{4}$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["name", "level", "homeroomTeacherName", "homeroomTeacherNip", "academicYear", "createdAt", "updatedAt", "createdBy"]
+    },
+    "Subject": {
+      "title": "Subject",
+      "description": "Mata pelajaran beserta kelompok dan KKM.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "group": { "type": "string", "enum": ["A", "B", "C"] },
+        "kkm": { "type": "number" },
+        "order": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["code", "name", "group", "kkm", "order", "createdAt", "updatedAt", "createdBy"]
+    },
+    "Student": {
+      "title": "Student",
+      "description": "Data induk peserta didik.",
+      "type": "object",
+      "properties": {
+        "nis": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "nisn": { "type": "string", "maxLength": 20 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "gender": { "type": "string", "enum": ["L", "P"] },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "className": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "guardianName": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "createdBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["nis", "nisn", "name", "gender", "classId", "className", "guardianName", "createdAt", "updatedAt", "createdBy"]
+    },
+    "ReportCard": {
+      "title": "ReportCard",
+      "description": "Ringkasan raport semester siswa (kehadiran, ekstrakurikuler, catatan wali kelas, dan status).",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[0-9]{4}/[0-9]{4}$" },
+        "semester": { "type": "string", "enum": ["1", "2"] },
+        "sickDays": { "type": "number" },
+        "permitDays": { "type": "number" },
+        "absentDays": { "type": "number" },
+        "homeroomNote": { "type": "string", "maxLength": 600 },
+        "extracurricular": { "type": "string", "maxLength": 400 },
+        "status": { "type": "string", "enum": ["draft", "final"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["studentId", "classId", "academicYear", "semester", "sickDays", "permitDays", "absentDays", "homeroomNote", "extracurricular", "status", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "GradeEntry": {
+      "title": "GradeEntry",
+      "description": "Nilai akademik siswa per mata pelajaran per semester.",
+      "type": "object",
+      "properties": {
+        "reportId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "classId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "subjectId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "academicYear": { "type": "string", "minLength": 4, "maxLength": 20, "pattern": "^[0-9]{4}/[0-9]{4}$" },
+        "semester": { "type": "string", "enum": ["1", "2"] },
+        "formatif": { "type": "number" },
+        "sumatif": { "type": "number" },
+        "uas": { "type": "number" },
+        "finalScore": { "type": "number" },
+        "predicate": { "type": "string", "enum": ["A", "B", "C", "D"] },
+        "description": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["reportId", "studentId", "classId", "subjectId", "academicYear", "semester", "formatif", "sumatif", "uas", "finalScore", "predicate", "description", "createdAt", "updatedAt", "updatedBy"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SchoolSettings" },
+      "description": "Pengaturan identitas sekolah dan periode akademik aktif (dokumen 'school')."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Daftar UID administrator yang disetujui."
+    },
+    "/teacher_invites/{inviteEmail}": {
+      "schema": { "$ref": "#/entities/TeacherInvite" },
+      "description": "Undangan email untuk guru agar dapat mengaktifkan akun."
+    },
+    "/teachers/{teacherUid}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Profil aktif guru yang terverifikasi."
+    },
+    "/classes/{classId}": {
+      "schema": { "$ref": "#/entities/ClassRoom" },
+      "description": "Koleksi data kelas dan wali kelas."
+    },
+    "/subjects/{subjectId}": {
+      "schema": { "$ref": "#/entities/Subject" },
+      "description": "Koleksi mata pelajaran dan KKM."
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/Student" },
+      "description": "Koleksi data siswa."
+    },
+    "/report_cards/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportCard" },
+      "description": "Koleksi header raport siswa per semester."
+    },
+    "/grades/{gradeId}": {
+      "schema": { "$ref": "#/entities/GradeEntry" },
+      "description": "Koleksi nilai siswa per mata pelajaran per semester."
+    }
+  }
+}

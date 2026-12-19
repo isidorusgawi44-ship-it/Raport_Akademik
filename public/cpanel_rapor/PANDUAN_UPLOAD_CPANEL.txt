@@ -1,0 +1,63 @@
+================================================================================
+PANDUAN MENGONLINEKAN APLIKASI RAPOR AKADEMIK DI CPANEL (SUB MENU / SUBFOLDER)
+SMAN Keberbakatan Olahraga Flobamorata Kupang
+================================================================================
+
+Paket ini sudah dilengkapi sistem Sinkronisasi Real-Time Multi-Perangkat &
+Penyimpanan Server (PHP + JSON Atomic Lock) sehingga Admin dan 9 Wali Kelas
+(XA s.d. XIIC) dapat membuka dan mengisi rapor secara bersamaan di perangkat
+yang berbeda tanpa perlu setting MySQL.
+
+LANGKAH UPLOAD KE CPANEL (SUB MENU / SUBFOLDER):
+1. Masuk ke cPanel hosting sekolah/Anda -> buka menu "File Manager".
+2. Masuk ke folder "public_html" (atau folder domain utama Anda).
+3. Buat folder baru untuk Sub Menu, misalnya bernama:
+   rapor
+   (Sehingga nanti alamat aksesnya menjadi: https://domainsekolah.sch.id/rapor/)
+   *Jika ingin dipasang langsung di Subdomain (misal rapor.domainsekolah.sch.id),
+    cukup upload ke folder root subdomain tersebut.
+
+4. Masuk ke dalam folder "rapor" tadi, lalu klik tombol "Upload".
+5. Upload file "cpanel_rapor_siap_upload.zip", lalu klik kanan pada file ZIP
+   tersebut dan pilih "Extract" ke dalam folder "rapor".
+   Pastikan struktur di dalam folder "rapor" terlihat seperti ini:
+   - index.html
+   - .htaccess
+   - api/ (berisi common.php, login.php, bootstrap.php, save.php, .htaccess)
+   - storage/ (berisi .htaccess, index.html)
+
+6. Pastikan permission (izin folder) pada folder "storage":
+   - Klik kanan folder "storage" -> Change Permissions -> isi 755 (atau 775
+     jika server memerlukannya agar PHP bisa menulis file rapor_data.json).
+   - File "storage/rapor_data.json" akan otomatis tercipta saat pengguna pertama
+     kali menyimpan data.
+
+7. Selesai! Sekarang aplikasi bisa dibuka lewat link:
+   https://domainanda.com/rapor/
+   Link ini dapat langsung ditautkan sebagai "Sub Menu" di website utama sekolah
+   (WordPress / menu sekolah / portal link).
+
+AKUN LOGIN AWAL:
+- Administrator : username "admin" | password "admin123"
+- 9 Wali Kelas  :
+  XA   : walixa   | password: guru123
+  XB   : walixb   | password: guru123
+  XC   : walixc   | password: guru123
+  XIA  : walixia  | password: guru123
+  XIB  : walixib  | password: guru123
+  XIC  : walixic  | password: guru123
+  XIIA : walixiia | password: guru123
+  XIIB : walixiib | password: guru123
+  XIIC : walixiic | password: guru123
+
+TIPS PENTING:
+- Admin dapat mengubah username/password seluruh 9 Wali Kelas melalui menu
+  "9. Manajemen Pengguna".
+- Jika sebelumnya Anda sudah pernah mengisi data siswa/nilai secara offline
+  di browser perangkat Admin, cukup buka alamat cPanel tersebut menggunakan
+  browser yang sama lalu Login sebagai "admin" — data lokal Anda akan otomatis
+  tersinkronisasi ke server cPanel pada login pertama!
+- Untuk mengubah password Admin di cPanel (opsional), tambahkan baris berikut
+  pada file .htaccess di folder aplikasi:
+  SetEnv SKO_ADMIN_PASS PasswordBaruAnda
+================================================================================

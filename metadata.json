@@ -1,0 +1,8 @@
+{
+  "name": "Remix Raport Akademik",
+  "description": "Sistem pengelolaan nilai akademik, data siswa, kelas, mata pelajaran, kehadiran, dan cetak raport sekolah.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
